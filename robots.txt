@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://h34rtb34t.github.io/abdelatizelbane/sitemap.xml
+Sitemap: https://h34rtb34t.github.io/AZ87/sitemap.xml

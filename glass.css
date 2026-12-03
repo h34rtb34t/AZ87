@@ -1,0 +1,580 @@
+/* ==========================================================================
+   AZ87 Elite Glassmorphism Theme (glass.css)
+   Loaded after style.css — overrides variables & surfaces without altering
+   HTML structure, content, or JavaScript behaviour.
+   ========================================================================== */
+
+/* --- 1. Theme Tokens (Dark Default + Light Override) --- */
+:root {
+    --bg-dark: #060913;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-card-lighter: rgba(255, 255, 255, 0.07);
+    --border-color: rgba(255, 255, 255, 0.11);
+    --border-color-light: rgba(255, 255, 255, 0.16);
+
+    /* WCAG AA high-contrast text on dark glass */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --accent-primary: #007BFF;
+    --accent-primary-darker: #0056b3;
+    --accent-secondary: #34d399;
+    --accent-glow: rgba(0, 123, 255, 0.45);
+
+    --shadow-color: rgba(2, 6, 23, 0.65);
+    --shadow-color-light: rgba(2, 6, 23, 0.4);
+
+    --radius-sm: 999px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --header-bg: rgba(8, 13, 26, 0.68);
+    --footer-bg: rgba(6, 9, 19, 0.65);
+
+    --feedback-highlight-color: #60a5fa;
+    --feedback-item-border: rgba(255, 255, 255, 0.1);
+
+    /* Glass-specific tokens */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg-hover: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(12, 18, 34, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-hover: rgba(255, 255, 255, 0.22);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    --glass-blur: blur(18px) saturate(150%);
+    --glass-blur-mobile: blur(9px) saturate(130%);
+    --glass-input-bg: rgba(255, 255, 255, 0.05);
+    --glass-fallback-bg: rgba(15, 23, 42, 0.94);
+    --glass-fallback-strong: rgba(12, 18, 34, 0.97);
+}
+
+body.light-theme {
+    --bg-dark: #f4f7fb;
+    --bg-card: rgba(255, 255, 255, 0.62);
+    --bg-card-lighter: rgba(255, 255, 255, 0.74);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-color-light: rgba(15, 23, 42, 0.13);
+
+    /* WCAG AA high-contrast text on pearl light glass */
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+
+    --accent-primary: #0069d9;
+    --accent-primary-darker: #0056b3;
+    --accent-secondary: #0f766e;
+    --accent-glow: rgba(0, 105, 217, 0.35);
+
+    --shadow-color: rgba(15, 23, 42, 0.12);
+    --shadow-color-light: rgba(15, 23, 42, 0.07);
+
+    --header-bg: rgba(248, 250, 252, 0.72);
+    --footer-bg: rgba(241, 245, 249, 0.72);
+
+    --feedback-highlight-color: #0056b3;
+    --feedback-item-border: rgba(15, 23, 42, 0.08);
+
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-bg-hover: rgba(255, 255, 255, 0.8);
+    --glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-border-hover: rgba(15, 23, 42, 0.16);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --glass-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    --glass-input-bg: rgba(255, 255, 255, 0.72);
+    --glass-fallback-bg: rgba(255, 255, 255, 0.94);
+    --glass-fallback-strong: rgba(248, 250, 252, 0.98);
+}
+
+/* --- 2. Ambient Background & Soft Blurred Glows --- */
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    line-height: 1.65;
+    background: linear-gradient(160deg, #050814 0%, #091024 50%, #050811 100%);
+    background-attachment: fixed;
+    position: relative;
+}
+
+body.light-theme {
+    background: linear-gradient(160deg, #f8fafc 0%, #eef4ff 50%, #f1f5f9 100%);
+    background-attachment: fixed;
+}
+
+/* Fixed soft colour glows behind all content */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(620px circle at 12% 14%, rgba(0, 123, 255, 0.16), transparent 65%),
+        radial-gradient(560px circle at 88% 22%, rgba(52, 211, 153, 0.12), transparent 65%),
+        radial-gradient(680px circle at 50% 85%, rgba(0, 123, 255, 0.11), transparent 68%);
+}
+
+body.light-theme::before {
+    background:
+        radial-gradient(640px circle at 12% 14%, rgba(0, 105, 217, 0.12), transparent 65%),
+        radial-gradient(580px circle at 88% 22%, rgba(32, 201, 151, 0.12), transparent 65%),
+        radial-gradient(680px circle at 50% 85%, rgba(0, 105, 217, 0.08), transparent 68%);
+}
+
+/* Let fixed ambient canvas show through all sections */
+.hero,
+.about,
+.projects,
+.contact,
+.feedback {
+    background: transparent;
+}
+
+/* --- 3. Typography & Focus Accessibility --- */
+.hero h1 {
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+}
+
+.section-title {
+    letter-spacing: -0.015em;
+}
+
+.section-title::after {
+    width: 72px;
+    height: 3px;
+    border-radius: 999px;
+}
+
+.about-text p {
+    max-width: 65ch;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
+/* --- 4. Header & Mobile Nav Panel --- */
+header {
+    background-color: var(--header-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), 0 8px 30px var(--shadow-color-light);
+}
+
+body.light-theme header {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-links a::after {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.theme-toggle-btn {
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    padding: 8px;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+.mobile-nav-panel {
+    background-color: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: 1px solid var(--glass-border);
+    box-shadow: -12px 0 40px var(--shadow-color);
+}
+
+.mobile-nav-panel a,
+.theme-toggle-btn.mobile {
+    border-bottom-color: var(--glass-border);
+}
+
+/* --- 5. Hero Glass Block --- */
+.hero {
+    padding: 110px 0 70px;
+}
+
+.hero .container {
+    width: calc(100% - 32px);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 44px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* --- 6. Glass Pill Buttons --- */
+.btn {
+    border-radius: 999px;
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-darker) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px var(--accent-glow);
+    transition: transform 250ms ease, box-shadow 250ms ease, filter 250ms ease;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-darker) 100%);
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 30px var(--accent-glow);
+}
+
+/* --- 7. Skills Marquee Glass Strip --- */
+.skills-marquee-section {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+}
+
+/* Smooth edge fade without opaque solid blocks */
+.marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.marquee::before,
+.marquee::after {
+    display: none;
+}
+
+.skill-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    box-shadow: var(--glass-highlight);
+    color: var(--text-secondary);
+}
+
+.skill-item:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    box-shadow: var(--glass-highlight), 0 0 18px var(--accent-glow);
+}
+
+/* --- 8. About Glass Panel --- */
+.about-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 48px;
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.about-image img {
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 36px var(--shadow-color);
+}
+
+/* --- 9. Project Filters & Glass Cards --- */
+.filter-btn.tag {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    box-shadow: var(--glass-highlight);
+    transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.filter-btn.tag:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    color: var(--text-primary);
+}
+
+.filter-btn.tag.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-darker));
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px var(--accent-glow);
+}
+
+.project-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    position: relative;
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background-color 250ms ease;
+}
+
+/* Subtle glass light sheen on hover */
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 45%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+    z-index: 1;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-highlight), 0 24px 55px var(--shadow-color);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-image {
+    border-radius: 18px 18px 0 0;
+}
+
+/* Mask-based description fade so translucent glass works cleanly */
+.project-info .description {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+body:not(.light-theme) .project-info .description::after,
+body.light-theme .project-info .description::after {
+    display: none;
+}
+
+.tag {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: var(--accent-secondary);
+    padding: 5px 13px;
+}
+
+.project-links a {
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    box-shadow: var(--glass-highlight);
+}
+
+.project-links a:hover {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-darker));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+/* --- 10. Contact & Feedback Glass Panels, Inputs & Reviews --- */
+.contact-info,
+.contact-form,
+.feedback-form {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.feedback > .container > p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: -36px;
+    margin-bottom: 36px;
+}
+
+.form-control {
+    background-color: var(--glass-input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.form-control:focus {
+    border-color: var(--accent-primary);
+    background-color: var(--glass-bg-hover);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.feedback-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-highlight), 0 8px 24px var(--shadow-color-light);
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.feedback-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-highlight), 0 14px 32px var(--shadow-color-light);
+}
+
+/* --- 11. Footer & Modals --- */
+footer {
+    background-color: var(--footer-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+}
+
+.modal {
+    background-color: rgba(4, 8, 20, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body.light-theme .modal {
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.modal-content,
+.description-modal .modal-content {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.publication-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+}
+
+.publication-item:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+/* --- 12. Floating Action Buttons --- */
+.scroll-to-top {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px var(--accent-glow);
+}
+
+.whatsapp-chat {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+}
+
+/* --- 13. Fallback for browsers without backdrop-filter --- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    header,
+    .hero .container,
+    .skills-marquee-section,
+    .about-content,
+    .project-card,
+    .contact-info,
+    .contact-form,
+    .feedback-form,
+    .feedback-item,
+    footer {
+        background: var(--glass-fallback-bg);
+    }
+
+    .mobile-nav-panel,
+    .modal-content,
+    .description-modal .modal-content {
+        background: var(--glass-fallback-strong);
+    }
+}
+
+/* --- 14. Responsive Adjustments (Mobile & Tablet) --- */
+@media (max-width: 768px) {
+    body::before {
+        background:
+            radial-gradient(420px circle at 15% 15%, rgba(0, 123, 255, 0.12), transparent 65%),
+            radial-gradient(380px circle at 85% 75%, rgba(52, 211, 153, 0.09), transparent 65%);
+    }
+
+    body.light-theme::before {
+        background:
+            radial-gradient(420px circle at 15% 15%, rgba(0, 105, 217, 0.09), transparent 65%),
+            radial-gradient(380px circle at 85% 75%, rgba(32, 201, 151, 0.09), transparent 65%);
+    }
+
+    header,
+    .mobile-nav-panel,
+    .hero .container,
+    .skills-marquee-section,
+    .about-content,
+    .project-card,
+    .contact-info,
+    .contact-form,
+    .feedback-form,
+    .feedback-item,
+    footer,
+    .modal-content,
+    .description-modal .modal-content {
+        backdrop-filter: var(--glass-blur-mobile);
+        -webkit-backdrop-filter: var(--glass-blur-mobile);
+    }
+
+    .hero {
+        padding: 72px 0 48px;
+    }
+
+    .hero .container {
+        width: calc(100% - 24px);
+        padding: 36px 20px;
+    }
+
+    .about-content,
+    .contact-info,
+    .contact-form,
+    .feedback-form {
+        padding: 26px 20px;
+    }
+}
+
+/* --- 15. Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
