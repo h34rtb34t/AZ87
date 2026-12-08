@@ -419,7 +419,23 @@ body.light-theme .modal-content {
 
 /* PDF Modal */
 .pdf-modal .modal-content { width: 90%; height: 90%; margin: 0; padding: 0; /* Remove padding for iframe */ }
-.pdf-modal iframe { flex-grow: 1; border: none; width: 100%; height: 100%;}
+.pdf-modal .pdf-pages {
+    flex-grow: 1; width: 100%; height: 100%; min-height: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 3rem 1rem 1rem; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.pdf-modal .pdf-page {
+    width: 100%; max-width: 900px; flex-shrink: 0;
+    background: #fff; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.pdf-modal .pdf-page img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pdf-modal .pdf-status { margin: auto; padding: 2rem; text-align: center; opacity: 0.85; }
+@media (max-width: 600px) {
+    .pdf-modal .modal-content { width: 96%; height: 92%; }
+    .pdf-modal .pdf-pages { padding: 3rem 0.5rem 0.5rem; gap: 0.6rem; }
+}
 
 /* Image Slideshow */
 .image-modal .modal-content { background-color: transparent; box-shadow: none; width: auto; height: auto; overflow: visible; padding: 0;}
