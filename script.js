@@ -79,6 +79,114 @@ document.addEventListener('DOMContentLoaded', function() {
     const pdfViewer = document.getElementById("pdfViewer");
     const videoModal = document.getElementById("videoModal");
     const videoPlayer = document.getElementById("videoPlayer");
+
+    // --- PDF.js viewer ---
+    // Mobile browsers (Android Chrome/Brave) cannot show a PDF inside an iframe,
+    // so every page is drawn by PDF.js (vendored in ./pdfjs, Apache-2.0) as an image.
+    // Pages render lazily as they scroll into view to keep phone memory low.
+    let pdfjsLibPromise = null;
+    let currentPdfDoc = null;
+    let pdfPageObserver = null;
+    let pdfLoadToken = 0;
+
+    function loadPdfJs() {
+        if (!pdfjsLibPromise) {
+            pdfjsLibPromise = import('./pdfjs/pdf.min.mjs').then(lib => {
+                lib.GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.min.mjs';
+                return lib;
+            }).catch(err => { pdfjsLibPromise = null; throw err; });
+        }
+        return pdfjsLibPromise;
+    }
+
+    function clearPdfViewer() {
+        pdfLoadToken++;
+        if (pdfPageObserver) { pdfPageObserver.disconnect(); pdfPageObserver = null; }
+        if (currentPdfDoc) { currentPdfDoc.destroy(); currentPdfDoc = null; }
+        if (!pdfViewer) return;
+        pdfViewer.querySelectorAll('img').forEach(img => { if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src); });
+        pdfViewer.innerHTML = '';
+        pdfViewer.scrollTop = 0;
+    }
+
+    function setPdfStatus(text, linkPath) {
+        pdfViewer.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'pdf-status';
+        p.textContent = text;
+        if (linkPath) {
+            const a = document.createElement('a');
+            a.href = linkPath; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.textContent = 'Open it in a new tab';
+            p.append(' ', a);
+        }
+        pdfViewer.appendChild(p);
+    }
+
+    async function renderPdfPage(doc, slot, token) {
+        try {
+            const page = await doc.getPage(Number(slot.dataset.page));
+            if (token !== pdfLoadToken) return;
+            const base = page.getViewport({ scale: 1 });
+            slot.style.aspectRatio = `${base.width} / ${base.height}`;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const scale = Math.min(((slot.clientWidth || base.width) * dpr) / base.width, 3);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            await page.render({ canvas, viewport }).promise;
+            if (token !== pdfLoadToken) return;
+            canvas.toBlob(blob => {
+                canvas.width = canvas.height = 0; // free the bitmap
+                if (!blob || token !== pdfLoadToken) return;
+                const img = new Image();
+                img.alt = `Page ${slot.dataset.page}`;
+                img.draggable = false;
+                img.src = URL.createObjectURL(blob);
+                slot.appendChild(img);
+            }, 'image/png');
+        } catch (err) {
+            if (token === pdfLoadToken) console.error(`PDF page ${slot.dataset.page} render error:`, err);
+        }
+    }
+
+    function showPdf(pdfPath) {
+        if (!pdfViewer) return;
+        clearPdfViewer();
+        const token = pdfLoadToken;
+        setPdfStatus('Loading document…');
+        loadPdfJs()
+            .then(lib => lib.getDocument({ url: pdfPath }).promise)
+            .then(async doc => {
+                if (token !== pdfLoadToken) { doc.destroy(); return; }
+                currentPdfDoc = doc;
+                const first = (await doc.getPage(1)).getViewport({ scale: 1 });
+                if (token !== pdfLoadToken) return;
+                pdfViewer.innerHTML = '';
+                pdfPageObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        pdfPageObserver.unobserve(entry.target);
+                        renderPdfPage(doc, entry.target, token);
+                    });
+                }, { root: pdfViewer, rootMargin: '800px 0px' });
+                for (let n = 1; n <= doc.numPages; n++) {
+                    const slot = document.createElement('div');
+                    slot.className = 'pdf-page';
+                    slot.dataset.page = n;
+                    slot.style.aspectRatio = `${first.width} / ${first.height}`;
+                    pdfViewer.appendChild(slot);
+                    pdfPageObserver.observe(slot);
+                }
+            })
+            .catch(err => {
+                if (token !== pdfLoadToken) return;
+                console.error('PDF load error:', err);
+                setPdfStatus('This document could not be displayed.', pdfPath);
+            });
+    }
+    // --- END PDF.js viewer ---
     const imageModal = document.getElementById("imageModal");
     const slideImage = document.getElementById("slideImage");
     const prevBtn = document.getElementById("prevBtn");
@@ -201,7 +309,6 @@ document.addEventListener('DOMContentLoaded', function() {
     };
     let currentSlide = 1;
     let currentProjectData = null; // For active slideshow
-    let currentPdfBlobUrl = null;
     let currentPdfOriginalPath = null; // To store original PDF path for tracking context
 
      // --- Publications Data ---
@@ -265,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
                  trackerContext.detail = currentProjectData.prefix;
                  trackerContext.projectId = trackerContext.projectId || currentProjectData.prefix.replace(/[.\/]/g, ''); // Add projectId if missing
              } else if (modalId === 'pdfModal') {
-                 trackerContext.detail = currentPdfOriginalPath || pdfViewer.src; // Prefer original path
+                 trackerContext.detail = currentPdfOriginalPath; // Original PDF path
                   // Try to infer projectId from path if missing
                   if (!trackerContext.projectId && currentPdfOriginalPath) {
                       trackerContext.projectId = currentPdfOriginalPath.split('/').pop().split('.')[0];
@@ -301,8 +408,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (content) content.style.transform = '';
             // Reset specific modals
             if (modalElement === pdfModal) {
-                pdfViewer.src = 'about:blank';
-                if (currentPdfBlobUrl) { URL.revokeObjectURL(currentPdfBlobUrl); currentPdfBlobUrl = null; }
+                clearPdfViewer();
                 currentPdfOriginalPath = null; // Clear stored path on close
             }
             if (modalElement === videoModal && videoPlayer) {
@@ -468,21 +574,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 event.preventDefault(); // Definitely prevent default for PDF
                 if (!pdfModal || !pdfViewer) { console.error("PDF modal or viewer element not found!"); return; }
                 currentPdfOriginalPath = pdfPath;
-
-                pdfViewer.src = 'about:blank';
-                if (currentPdfBlobUrl) URL.revokeObjectURL(currentPdfBlobUrl);
-
-                fetch(pdfPath)
-                    .then(response => { if (!response.ok) throw new Error(`Fetch Error: ${response.status} for ${pdfPath}`); return response.blob(); })
-                    .then(blob => {
-                        currentPdfBlobUrl = URL.createObjectURL(blob);
-                        pdfViewer.src = currentPdfBlobUrl + "#toolbar=0&navpanes=0";
-                        openModal(pdfModal, pdfContext); // Open modal with context
-                    }).catch(err => {
-                        console.error("PDF Blob Error:", err);
-                        pdfViewer.src = pdfPath; // Fallback
-                        openModal(pdfModal, pdfContext);
-                    });
+                showPdf(pdfPath);
+                openModal(pdfModal, pdfContext); // Open modal with context
                 return; // Stop further processing
             }
 
@@ -522,19 +615,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const pdfPath = this.dataset.pdfPath || this.getAttribute('href');
             const projectId = this.closest('.project-card')?.dataset.projectId || null;
             currentPdfOriginalPath = pdfPath;
-            pdfViewer.src = 'about:blank';
-            if (currentPdfBlobUrl) { URL.revokeObjectURL(currentPdfBlobUrl); currentPdfBlobUrl = null; }
-            fetch(pdfPath)
-                .then(response => { if (!response.ok) throw new Error(`Fetch Error: ${response.status} for ${pdfPath}`); return response.blob(); })
-                .then(blob => {
-                    currentPdfBlobUrl = URL.createObjectURL(blob);
-                    pdfViewer.src = currentPdfBlobUrl + "#toolbar=0&navpanes=0";
-                    openModal(pdfModal, { projectId: projectId, pdfPath: pdfPath });
-                }).catch(err => {
-                    console.error("PDF Blob Error:", err);
-                    pdfViewer.src = pdfPath + "#toolbar=0&navpanes=0"; // Fallback
-                    openModal(pdfModal, { projectId: projectId, pdfPath: pdfPath });
-                });
+            showPdf(pdfPath);
+            openModal(pdfModal, { projectId: projectId, pdfPath: pdfPath });
         });
     });
     // *** END Project Card PDF Links ***
@@ -639,22 +721,9 @@ document.addEventListener('DOMContentLoaded', function() {
                      window.portfolioTracker.trackEvent('publication_click', { title: pub.title, path: pdfPath });
                  }
 
-                 pdfViewer.src = 'about:blank';
-                 if (currentPdfBlobUrl) URL.revokeObjectURL(currentPdfBlobUrl);
-
-                 fetch(pdfPath)
-                     .then(response => { if (!response.ok) throw new Error(`Fetch Error: ${response.status} for ${pdfPath}`); return response.blob(); })
-                     .then(blob => {
-                         currentPdfBlobUrl = URL.createObjectURL(blob);
-                         pdfViewer.src = currentPdfBlobUrl + "#toolbar=0&navpanes=0";
-                         closeModal(publicationsModal); // Close pub list first
-                         setTimeout(() => openModal(pdfModal, { pdfPath: pdfPath, projectId: pub.title.replace(/ /g,'_') }), 50); // Pass path and title as context
-                     }).catch(err => {
-                        console.error("PDF Blob Error:", err);
-                        pdfViewer.src = pdfPath; // Fallback
-                        closeModal(publicationsModal);
-                        setTimeout(() => openModal(pdfModal, { pdfPath: pdfPath, projectId: pub.title.replace(/ /g,'_') }), 50); // Pass context on fallback too
-                     });
+                 showPdf(pdfPath);
+                 closeModal(publicationsModal); // Close pub list first
+                 setTimeout(() => openModal(pdfModal, { pdfPath: pdfPath, projectId: pub.title.replace(/ /g,'_') }), 50); // Pass path and title as context
              });
              item.appendChild(link);
              publicationsGrid.appendChild(item);
