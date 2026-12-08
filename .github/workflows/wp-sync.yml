@@ -1,0 +1,49 @@
+name: Sync to WordPress
+
+# Mirrors the portfolio (index.html) to abdelatizelbane.wordpress.com.
+# Runs after every push to main that touches index.html, or by hand from the Actions tab.
+# It only writes to WordPress; the GitHub Pages site is never modified.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/wp-sync/**
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: only show what would change on WordPress"
+        type: boolean
+        default: true
+
+concurrency:
+  group: wp-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4==4.12.3
+
+      - name: Sync to WordPress
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          WPCOM_TOKEN: ${{ secrets.WPCOM_TOKEN }}
+          WPCOM_CLIENT_ID: ${{ secrets.WPCOM_CLIENT_ID }}
+          WPCOM_CLIENT_SECRET: ${{ secrets.WPCOM_CLIENT_SECRET }}
+          WPCOM_USERNAME: ${{ secrets.WPCOM_USERNAME }}
+          WPCOM_APP_PASSWORD: ${{ secrets.WPCOM_APP_PASSWORD }}
+        run: python .github/wp-sync/sync.py
