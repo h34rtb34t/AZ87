@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- PDF.js viewer ---
     // Mobile browsers (Android Chrome/Brave) cannot show a PDF inside an iframe,
-    // so every page is drawn by PDF.js (vendored in ./pdfjs, Apache-2.0) as an image.
+    // so every page is drawn by PDF.js (vendored in ./pdfjs, Apache-2.0) on a canvas.
     // Pages render lazily as they scroll into view to keep phone memory low.
     let pdfjsLibPromise = null;
     let currentPdfDoc = null;
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (pdfPageObserver) { pdfPageObserver.disconnect(); pdfPageObserver = null; }
         if (currentPdfDoc) { currentPdfDoc.destroy(); currentPdfDoc = null; }
         if (!pdfViewer) return;
-        pdfViewer.querySelectorAll('img').forEach(img => { if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src); });
+        pdfViewer.querySelectorAll('canvas').forEach(c => { c.width = c.height = 0; }); // free bitmaps
         pdfViewer.innerHTML = '';
         pdfViewer.scrollTop = 0;
     }
@@ -135,17 +135,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const canvas = document.createElement('canvas');
             canvas.width = Math.floor(viewport.width);
             canvas.height = Math.floor(viewport.height);
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', `Page ${slot.dataset.page}`);
             await page.render({ canvas, viewport }).promise;
             if (token !== pdfLoadToken) return;
-            canvas.toBlob(blob => {
-                canvas.width = canvas.height = 0; // free the bitmap
-                if (!blob || token !== pdfLoadToken) return;
-                const img = new Image();
-                img.alt = `Page ${slot.dataset.page}`;
-                img.draggable = false;
-                img.src = URL.createObjectURL(blob);
-                slot.appendChild(img);
-            }, 'image/png');
+            // Show the canvas itself: Brave's fingerprinting shield blanks canvas
+            // readback (toBlob/toDataURL), which turned every page white.
+            slot.appendChild(canvas);
         } catch (err) {
             if (token === pdfLoadToken) console.error(`PDF page ${slot.dataset.page} render error:`, err);
         }
