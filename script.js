@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- Elements ---
     const pdfModal = document.getElementById("pdfModal");
     const pdfViewer = document.getElementById("pdfViewer");
-    const downloadPdfFallback = document.getElementById("downloadPdfFallback");
+    const videoModal = document.getElementById("videoModal");
+    const videoPlayer = document.getElementById("videoPlayer");
     const imageModal = document.getElementById("imageModal");
     const slideImage = document.getElementById("slideImage");
     const prevBtn = document.getElementById("prevBtn");
@@ -185,16 +186,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const slideshowData = {
         // *** NEW PROJECT ADDED HERE ***
         // IMPORTANT: Assumes you have renamed your image files in this folder to be 1.jpg, 2.jpg, ..., 7.jpg
-        'water-filtration':    { totalSlides: 8,  prefix: './WJ_FiltrationSystem/', extension: 'jpg' },
+        'water-filtration':    { totalSlides: 8,  prefix: './WJ_FiltrationSystem/', extension: 'jpg', hd: [7, 8] },
         
-        'drake-music-project': { totalSlides: 15, prefix: './drake-music/',       extension: 'png' },
+        'drake-music-project': { totalSlides: 1,  prefix: './drake-music/',       extension: 'png' }, // only 1.png exists in ./drake-music/
         'clock':               { totalSlides: 1,  prefix: './mdf-clock/',         extension: 'png' },
-        rubiks:     { totalSlides: 16, prefix: './Rubiks_cube/',         extension: 'webp', rotations: { 1: -90, 3: -90, 5: -90 } },
-        turtle:     { totalSlides: 27, prefix: './turtle-cloud/',        extension: 'webp' },
+        rubiks:     { totalSlides: 16, prefix: './Rubiks_cube/',         extension: 'webp', rotations: { 1: -90, 3: -90, 5: -90 }, hd: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
+        turtle:     { totalSlides: 27, prefix: './turtle-cloud/',        extension: 'webp', hd: [3] },
         helicopter: { totalSlides: 32, prefix: './1dof helicopter/',     extension: 'webp', rotations: { 29: -90 } },
         violin:     { totalSlides: 10, prefix: './violin-bot-player/',   extension: 'jpg' },
         crs:        { totalSlides: 1,  prefix: './csr robot/',           extension: 'png' },
-        wjet:       { totalSlides: 37, prefix: './wjet/',                extension: 'png' }
+        wjet:       { totalSlides: 37, prefix: './wjet/',                extension: 'png', hd: [3, 4, 5, 26, 28, 30, 31, 34, 35, 37] }
+        // hd: slides whose small originals have an upscaled copy in <prefix>hd/ (originals kept untouched)
         // Add other projects that should have slideshows on IMAGE click here
     };
     let currentSlide = 1;
@@ -300,9 +302,13 @@ document.addEventListener('DOMContentLoaded', function() {
             // Reset specific modals
             if (modalElement === pdfModal) {
                 pdfViewer.src = 'about:blank';
-                if (downloadPdfFallback) { downloadPdfFallback.style.display = 'none'; downloadPdfFallback.href = '#'; }
                 if (currentPdfBlobUrl) { URL.revokeObjectURL(currentPdfBlobUrl); currentPdfBlobUrl = null; }
                 currentPdfOriginalPath = null; // Clear stored path on close
+            }
+            if (modalElement === videoModal && videoPlayer) {
+                videoPlayer.pause();
+                videoPlayer.removeAttribute('src');
+                videoPlayer.load();
             }
             if (modalElement === imageModal) {
                 currentProjectData = null;
@@ -325,7 +331,8 @@ document.addEventListener('DOMContentLoaded', function() {
          if (!currentProjectData || !slideImage || !slideCounter || !prevBtn || !nextBtn) return;
          // --- Calculate new slide number ---
          currentSlide = ((slideNumber - 1 + currentProjectData.totalSlides) % currentProjectData.totalSlides) + 1;
-         const imageUrl = `${currentProjectData.prefix}${currentSlide}.${currentProjectData.extension}`;
+         const hdFolder = currentProjectData.hd?.includes(currentSlide) ? 'hd/' : '';
+         const imageUrl = `${currentProjectData.prefix}${hdFolder}${currentSlide}.${currentProjectData.extension}`;
 
          // --- Update image source and alt ---
          slideImage.src = imageUrl;
@@ -344,7 +351,12 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           // --- Apply rotation ---
           const rotation = currentProjectData.rotations?.[currentSlide] ?? 0;
-          slideImage.style.transform = `rotate(${rotation}deg)`;
+          slideImage.dataset.rotation = rotation;
+          slideImage.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+          // Blurred copy of the photo fills the fixed frame behind it
+          const frame = slideImage.closest('.image-content');
+          if (frame) frame.style.setProperty('--slide-bg', `url("${encodeURI(imageUrl)}")`);
+          if (slideImage.complete && slideImage.naturalWidth) fitSlideImage();
 
 
          // --- Track Image View (using new tracker helper) ---
@@ -360,6 +372,23 @@ document.addEventListener('DOMContentLoaded', function() {
          }
          // --- End Tracking ---
     }
+    // Size the photo inside the fixed gallery frame: as large as fits, never more than 2x its real pixels
+    function fitSlideImage(attempt = 0) {
+         if (!slideImage || !slideImage.naturalWidth) return;
+         const frame = slideImage.closest('.image-content');
+         if (!frame) return;
+         const fw = frame.clientWidth, fh = frame.clientHeight;
+         if (!fw || !fh) { if (attempt < 10) requestAnimationFrame(() => fitSlideImage(attempt + 1)); return; }
+         const quarterTurn = Math.abs(Number(slideImage.dataset.rotation || 0)) % 180 === 90;
+         const nw = slideImage.naturalWidth, nh = slideImage.naturalHeight;
+         const boxW = quarterTurn ? fh : fw, boxH = quarterTurn ? fw : fh; // rotated photos swap the fit box
+         const scale = Math.min(boxW / nw, boxH / nh, 2);
+         slideImage.style.width = `${Math.round(nw * scale)}px`;
+         slideImage.style.height = `${Math.round(nh * scale)}px`;
+    }
+    if (slideImage) slideImage.addEventListener('load', () => fitSlideImage());
+    window.addEventListener('resize', () => { if (imageModal?.classList.contains('show')) fitSlideImage(); });
+
     function nextSlide() { if (currentProjectData && currentProjectData.totalSlides > 1) showSlide(currentSlide + 1); }
     function prevSlide() { if (currentProjectData && currentProjectData.totalSlides > 1) showSlide(currentSlide - 1); }
 
@@ -368,8 +397,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Close Modal Button Listener (Applies to all modals with the button)
     closeModalBtns.forEach(btn => btn.addEventListener('click', () => closeModal(btn.closest('.modal'))));
     // Close modal on overlay click (Applies to all modals)
-    [pdfModal, imageModal, publicationsModal, descriptionModal].forEach(modal => {
+    [pdfModal, imageModal, publicationsModal, descriptionModal, videoModal].forEach(modal => {
         if(modal) modal.addEventListener('click', e => (e.target === modal) && closeModal(modal));
+    });
+
+    // *** Gallery cue: label slideshow images with their photo count (CSS shows it as a pill) ***
+    document.querySelectorAll('.project-image[data-project-id]').forEach(element => {
+        const data = slideshowData[element.getAttribute('data-project-id')];
+        if (data && data.totalSlides > 1) element.setAttribute('data-gallery', `Gallery · ${data.totalSlides}`);
     });
 
     // *** Project Image Click Handler (for Slideshow ONLY) ***
@@ -433,10 +468,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 event.preventDefault(); // Definitely prevent default for PDF
                 if (!pdfModal || !pdfViewer) { console.error("PDF modal or viewer element not found!"); return; }
                 currentPdfOriginalPath = pdfPath;
-                if (downloadPdfFallback) {
-                    downloadPdfFallback.href = pdfPath;
-                    downloadPdfFallback.style.display = 'inline-block';
-                }
 
                 pdfViewer.src = 'about:blank';
                 if (currentPdfBlobUrl) URL.revokeObjectURL(currentPdfBlobUrl);
@@ -473,6 +504,59 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     // *** END Project Title Click Handler ***
 
+    // *** Project Description Preview Click Handler (opens same Description Modal) ***
+    document.querySelectorAll('.project-card .description').forEach(desc => {
+        desc.addEventListener('click', function(event) {
+            if (event.target.closest('a') || window.getSelection()?.toString()) return;
+            const title = this.closest('.project-info')?.querySelector('h3[data-project-id]');
+            if (title) title.click();
+        });
+    });
+    // *** END Project Description Preview Click Handler ***
+
+    // *** Project Card PDF Links (open in the PDF modal, no download UI) ***
+    document.querySelectorAll('.project-links a.project-pdf-link').forEach(link => {
+        link.addEventListener('click', function(event) {
+            event.preventDefault();
+            if (!pdfModal || !pdfViewer) { console.error("PDF modal or viewer element not found!"); return; }
+            const pdfPath = this.dataset.pdfPath || this.getAttribute('href');
+            const projectId = this.closest('.project-card')?.dataset.projectId || null;
+            currentPdfOriginalPath = pdfPath;
+            pdfViewer.src = 'about:blank';
+            if (currentPdfBlobUrl) { URL.revokeObjectURL(currentPdfBlobUrl); currentPdfBlobUrl = null; }
+            fetch(pdfPath)
+                .then(response => { if (!response.ok) throw new Error(`Fetch Error: ${response.status} for ${pdfPath}`); return response.blob(); })
+                .then(blob => {
+                    currentPdfBlobUrl = URL.createObjectURL(blob);
+                    pdfViewer.src = currentPdfBlobUrl + "#toolbar=0&navpanes=0";
+                    openModal(pdfModal, { projectId: projectId, pdfPath: pdfPath });
+                }).catch(err => {
+                    console.error("PDF Blob Error:", err);
+                    pdfViewer.src = pdfPath + "#toolbar=0&navpanes=0"; // Fallback
+                    openModal(pdfModal, { projectId: projectId, pdfPath: pdfPath });
+                });
+        });
+    });
+    // *** END Project Card PDF Links ***
+
+    // *** Project Card .mp4 Demo Links (play in the in-page video modal) ***
+    if (videoModal && videoPlayer) {
+        document.querySelectorAll('.project-links a[href$=".mp4"]').forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                const card = this.closest('.project-card');
+                const title = card?.querySelector('h3')?.textContent.trim() || 'Project Demo';
+                const videoTitle = document.getElementById('videoModalTitle');
+                if (videoTitle) videoTitle.textContent = title;
+                videoPlayer.src = this.href;
+                openModal(videoModal, { projectId: card?.dataset.projectId || null });
+                const playAttempt = videoPlayer.play();
+                if (playAttempt && playAttempt.catch) playAttempt.catch(() => {}); // Autoplay may be blocked; controls stay available
+            });
+        });
+    }
+    // *** END Project Card .mp4 Demo Links ***
+
 
     // Slideshow Navigation Buttons
     if (prevBtn) prevBtn.addEventListener('click', prevSlide);
@@ -481,7 +565,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Keyboard Navigation (Escape for all modals, Arrows for slideshow)
     document.addEventListener('keydown', function(e) {
          if (e.key === "Escape") {
-            [pdfModal, imageModal, publicationsModal, descriptionModal].forEach(modal => {
+            [pdfModal, imageModal, publicationsModal, descriptionModal, videoModal].forEach(modal => {
                 if (modal && modal.classList.contains('show')) {
                     closeModal(modal);
                 }
@@ -549,10 +633,6 @@ document.addEventListener('DOMContentLoaded', function() {
                  if (!pdfModal || !pdfViewer) { console.error("PDF modal or viewer element not found!"); return; }
                  const pdfPath = link.getAttribute('href');
                  currentPdfOriginalPath = pdfPath;
-                 if (downloadPdfFallback) {
-                     downloadPdfFallback.href = pdfPath;
-                     downloadPdfFallback.style.display = 'inline-block';
-                 }
 
                  // Track click intent for this specific publication link
                  if (window.portfolioTracker) {
