@@ -291,6 +291,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // *** NEW PROJECT ADDED HERE ***
         // IMPORTANT: Assumes you have renamed your image files in this folder to be 1.jpg, 2.jpg, ..., 7.jpg
         'water-filtration':    { totalSlides: 8,  prefix: './WJ_FiltrationSystem/', extension: 'jpg', hd: [7, 8] },
+        'industrial-cyclones': { totalSlides: 14, prefix: './industrial-cyclones/slides/', extension: 'jpg' },
         
         'drake-music-project': { totalSlides: 1,  prefix: './drake-music/',       extension: 'png' }, // only 1.png exists in ./drake-music/
         'clock':               { totalSlides: 1,  prefix: './mdf-clock/',         extension: 'png' },
