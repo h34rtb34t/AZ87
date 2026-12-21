@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="../about/CV_pic.jpg">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; connect-src 'self';">
+    <title>Industrial Cyclones | Autodesk Inventor 3D models | ABDELATI ZELBANE</title>
+    <meta name="description" content="Two industrial cyclones modelled in Autodesk Inventor from 2D design drawings, shown as interactive 3D models and as finished steel.">
+    <link rel="canonical" href="https://h34rtb34t.github.io/AZ87/industrial-cyclones/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Industrial Cyclones: from Inventor to the workshop floor">
+    <meta property="og:description" content="Interactive 3D models, exploded view and finished steel of two industrial cyclones.">
+    <meta property="og:image" content="https://h34rtb34t.github.io/AZ87/industrial-cyclones/img/og-cover.jpg">
+    <meta property="og:url" content="https://h34rtb34t.github.io/AZ87/industrial-cyclones/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industrial Cyclones: from Inventor to the workshop floor">
+    <meta name="twitter:image" content="https://h34rtb34t.github.io/AZ87/industrial-cyclones/img/og-cover.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../glass.css">
+    <style>
+        /* ---- case-study page: built on the site tokens (glass.css), works in dark and light theme ---- */
+        .cs main{padding-top:120px}
+        .cs section{padding:56px 0}
+        .cs .back{display:inline-flex;gap:8px;align-items:center;color:var(--text-muted);font-weight:600;font-size:14px;text-decoration:none;margin-bottom:22px}
+        .cs .back:hover{color:var(--text-primary)}
+        .cs .eyebrow{display:flex;gap:14px;align-items:center;color:var(--text-muted);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+        .tri{display:flex;width:56px;height:6px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(148,163,184,.45)}
+        .tri i{flex:1;display:block}.tri i:nth-child(1){background:#009246}.tri i:nth-child(2){background:#fff}.tri i:nth-child(3){background:#ce2b37}
+        .cs h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;color:var(--text-primary)}
+        .cs .lead{font-size:1.15rem;color:var(--text-secondary);max-width:62ch;line-height:1.65;margin:0 0 22px}
+        .cs .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+        .cs .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+        .cs .actions{display:flex;flex-wrap:wrap;gap:12px}
+        .card-glass{background:var(--glass);border:1px solid var(--ring);border-radius:22px;box-shadow:var(--highlight),var(--lift);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);overflow:hidden}
+        .hero-art{background:#f1f4f5;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:18px}
+        .hero-art img{width:100%;height:100%;object-fit:contain}
+        .cs h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;font-weight:800;color:var(--text-primary);letter-spacing:-.01em}
+        .cs .sub{color:var(--text-muted);margin:0 0 26px;max-width:70ch}
+        /* versions + viewer */
+        .versions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+        .ver{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--glass);border:1px solid var(--ring);color:var(--text-primary);transition:transform .15s,border-color .15s}
+        .ver:hover{transform:translateY(-2px);border-color:var(--ring-hot)}
+        .ver[aria-selected="true"]{border-color:rgba(var(--c-cyan),.9);box-shadow:0 0 0 3px rgba(var(--c-cyan),.22)}
+        .ver img{width:92px;height:64px;object-fit:contain;background:#f1f4f5;border-radius:10px;flex:none}
+        .ver b{display:block;font-size:15px}.ver small{color:var(--text-muted);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+        .viewer{position:relative}
+        .viewer iframe{display:block;width:100%;height:clamp(460px,70vh,720px);border:0;background:#f2f5f6}
+        .viewer .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--ring);font-size:13.5px;color:var(--text-muted)}
+        .viewer .bar button,.viewer .bar a{all:unset;cursor:pointer;color:var(--text-primary);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px;background:var(--glass-hover);border:1px solid var(--ring)}
+        .viewer .bar button:hover,.viewer .bar a:hover{border-color:var(--ring-hot)}
+        /* schematic */
+        .schem{padding:26px 22px}.schem svg{width:100%;height:auto;display:block}
+        /* pairs + gallery */
+        .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .fig{margin:0;position:relative}
+        .fig img{display:block;width:100%;height:100%;object-fit:cover}
+        .fig .light{background:#f1f4f5;object-fit:contain;padding:16px}
+        .fig figcaption{position:absolute;left:14px;top:14px;background:#fff;color:#00626e;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+        .fig.tall{aspect-ratio:1/1}.fig.wide{aspect-ratio:16/10}
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .gallery .fig{aspect-ratio:4/3}
+        .exploded{background:#f1f4f5;padding:22px}.exploded img{display:block;width:100%;max-height:560px;object-fit:contain}
+        .strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+        .strip button{all:unset;cursor:zoom-in;flex:none;width:200px;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--ring);background:#fff}
+        .strip button:focus-visible{outline:3px solid rgba(var(--c-cyan),.8)}
+        .strip img{display:block;width:100%;height:auto}
+        .case{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .case .case-block{padding:22px}.case h4{margin:0 0 8px;color:var(--text-primary);font-size:1rem}.case p{margin:0;color:var(--text-secondary);line-height:1.6;font-size:.95rem}
+        .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}.stats div{min-width:110px}.stats b{display:block;font-size:2rem;color:var(--text-primary);line-height:1}.stats span{color:var(--text-muted);font-size:13px}
+        .cta{text-align:center;padding:36px 22px}.cta p{color:var(--text-secondary);margin:0 0 18px}
+        /* lightbox */
+        #lb{position:fixed;inset:0;background:rgba(2,4,10,.86);display:none;align-items:center;justify-content:center;z-index:999;padding:20px}
+        #lb.on{display:flex}#lb img{max-height:94vh;max-width:min(94vw,760px);border-radius:12px}
+        #lb button{all:unset;position:absolute;top:18px;right:22px;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+        .cs header .nav-links a.cur{color:var(--text-primary)}
+        @media(max-width:860px){
+            .cs .hero-grid{grid-template-columns:1fr}.versions{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.case{grid-template-columns:1fr}
+            .cs header .nav-links{display:none}.cs main{padding-top:96px}.cs section{padding:38px 0}
+        }
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+</head>
+<body class="cs">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../#about" class="logo">AZ87</a>
+                <div class="nav-links">
+                    <a href="../#about">About</a>
+                    <a href="../#projects" class="cur">Projects</a>
+                    <a href="../#contact">Contact</a>
+                </div>
+                <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch to light theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20px" height="20px" style="display:none"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20px" height="20px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO -->
+        <section id="top">
+            <div class="container hero-grid">
+                <div>
+                    <a class="back" href="../#projects">&larr; All projects</a>
+                    <div class="eyebrow"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span><span>Case study &middot; Process equipment</span></div>
+                    <h1>Industrial Cyclones</h1>
+                    <p class="lead">Two industrial cyclones, modelled in Autodesk Inventor from 2D design drawings and followed all the way to the finished steel. Rotate the models, pull them apart, and compare them with the real thing.</p>
+                    <div class="tags"><span class="tag">Autodesk Inventor</span><span class="tag">3D modelling</span><span class="tag">Process equipment</span><span class="tag">Sheet-metal fabrication</span><span class="tag">Exploded views</span></div>
+                    <div class="actions">
+                        <a class="btn" href="#model">Open the 3D models</a>
+                        <a class="btn btn-secondary" href="./Industrial-Cyclones_From-Inventor-to-workshop.pdf" target="_blank" rel="noopener">Download the PDF</a>
+                    </div>
+                </div>
+                <div class="card-glass hero-art"><img src="./img/render-standard.webp" alt="3D model of an industrial cyclone with its support frame" width="1600" height="1128"></div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE 3D -->
+        <section id="model">
+            <div class="container">
+                <h2>Interactive 3D models</h2>
+                <p class="sub">Choose a version, then drag to rotate, scroll to zoom and use the Explode slider to see every part. Hover a part to see its name.</p>
+                <div class="versions" role="tablist" aria-label="Cyclone versions">
+                    <button class="ver" role="tab" aria-selected="true" data-src="./viewers/cyclone-standard.html" data-cap="Standard version: cyclone with its support frame, 57 parts.">
+                        <img src="./img/render-standard.webp" alt="" loading="lazy"><span><b>Standard</b><small>Cyclone with support frame &middot; 57 parts</small></span></button>
+                    <button class="ver" role="tab" aria-selected="false" data-src="./viewers/cyclone-jacketed.html" data-cap="Jacketed version: outer jacket with condensate drains, 71 parts.">
+                        <img src="./img/render-jacketed.webp" alt="" loading="lazy"><span><b>Jacketed</b><small>Outer jacket and condensate drains &middot; 71 parts</small></span></button>
+                    <button class="ver" role="tab" aria-selected="false" data-src="./viewers/cyclone-with-fan.html" data-cap="Jacketed version with its fan unit on a separate frame, 79 parts.">
+                        <img src="./img/render-fan.webp" alt="" loading="lazy"><span><b>Jacketed + fan unit</b><small>Fan on its own frame &middot; 79 parts</small></span></button>
+                </div>
+                <div class="card-glass viewer">
+                    <iframe id="vf" title="Interactive 3D model of the industrial cyclone" data-src="./viewers/cyclone-standard.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="fullscreen" loading="lazy"></iframe>
+                    <div class="bar"><span id="vcap">Standard version: cyclone with its support frame, 57 parts.</span><span><button id="fs" type="button">Full screen</button> <a id="vopen" href="./viewers/cyclone-standard.html" target="_blank" rel="noopener">Open in a new tab</a></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROCESS SCHEMATIC -->
+        <section id="process">
+            <div class="container">
+                <h2>Where the cyclone sits in the process</h2>
+                <p class="sub">A cyclone separates solids from a gas stream. The gas enters and spins, the solids drop out at the bottom, and the cleaned gas leaves through the top, here through a fan unit. This is a generic diagram of the principle.</p>
+                <div class="card-glass schem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t d" class="sch">
+<title id="t">Where the cyclone sits in the process</title>
+<desc id="d">Generic flow diagram: process gas enters a cyclone, clean gas leaves through a fan unit, collected solids drop out at the bottom.</desc>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+</defs>
+<style>
+.sch text{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:18px;fill:#cbd5e1}
+.sch .strong{font-weight:700;fill:#f8fafc;font-size:20px}
+.sch .muted{fill:#94a3b8;font-size:14px;letter-spacing:.08em}
+.sch .pipe{fill:none;stroke:rgba(148,163,184,.30);stroke-width:14;stroke-linecap:butt;stroke-linejoin:round}
+.sch .gas{fill:none;stroke:#22d3ee;stroke-width:3.5;stroke-dasharray:7 11;stroke-linecap:round;stroke-linejoin:round;animation:flow 1.4s linear infinite}
+.sch .sol{fill:none;stroke:#f59e0b;stroke-width:3.5;stroke-dasharray:7 11;stroke-linecap:round;animation:flow 1.4s linear infinite}
+.sch .body{fill:rgba(14,122,136,.30);stroke:#2bb5c4;stroke-width:3;stroke-linejoin:round}
+.sch .line{fill:none;stroke:#94a3b8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){.sch .gas,.sch .sol{animation:none}}
+body.light-theme .sch text{fill:#334155}
+body.light-theme .sch .strong{fill:#0f172a}
+body.light-theme .sch .muted{fill:#64748b}
+body.light-theme .sch .pipe{stroke:rgba(71,85,105,.22)}
+body.light-theme .sch .line{stroke:#64748b}
+</style>
+<!-- pipes (grey), then animated flow on top -->
+<path class="pipe" d="M96 168 H292"/>
+<path class="pipe" d="M375 74 V52 H890"/>
+<path class="pipe" d="M375 352 V398"/>
+<path class="gas" d="M96 168 H284" marker-end="url(#ag)"/>
+<path class="gas" d="M375 128 V52 H586"/>
+<path class="gas" d="M700 52 H880" marker-end="url(#ag)"/>
+<path class="sol" d="M375 352 V424" marker-end="url(#as)"/>
+<!-- cyclone: cylinder + cone -->
+<path class="body" d="M290 134 Q290 118 306 118 H444 Q460 118 460 134 V240 L395 352 H355 L290 240 Z"/>
+<path class="line" d="M290 240 H460"/>
+<!-- rotary valve (generic) on the solids outlet -->
+<circle class="body" cx="375" cy="378" r="17"/><path class="line" d="M363 366 L387 390 M387 366 L363 390"/>
+<!-- fan unit -->
+<circle class="body" cx="640" cy="52" r="42"/>
+<path class="line" d="M640 52 L640 20 M640 52 L668 68 M640 52 L612 68"/>
+<circle class="line" cx="640" cy="52" r="5"/>
+<!-- labels -->
+<text x="96" y="148">Process gas in</text>
+<text x="478" y="186" class="strong">Cyclone</text>
+<text x="478" y="212" class="muted">SEPARATES SOLIDS FROM THE GAS</text>
+<text x="640" y="124" text-anchor="middle">Fan unit</text>
+<text x="882" y="34" text-anchor="end">Clean gas out</text>
+<text x="404" y="440">Collected solids</text>
+<!-- legend -->
+<path class="gas" d="M96 448 H146"/><text x="156" y="454" class="muted">GAS</text>
+<path class="sol" d="M222 448 H272"/><text x="282" y="454" class="muted">SOLIDS</text>
+</svg></div>
+            </div>
+        </section>
+
+        <!-- 4. MODEL VS STEEL -->
+        <section id="steel">
+            <div class="container">
+                <h2>The model matches the steel</h2>
+                <p class="sub">Same geometry, from screen to workshop: the twin flanged nozzles of the top cover, modelled and then built.</p>
+                <div class="pair">
+                    <figure class="fig card-glass wide"><img class="light" src="./img/render-front.webp" alt="3D model: cyclone cover with two flanged nozzles" loading="lazy"><figcaption>3D model</figcaption></figure>
+                    <figure class="fig card-glass wide"><img src="./img/photo-front.jpg" alt="Finished cyclone: top cover with two flanged nozzles" loading="lazy"><figcaption>Finished product</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPLODED -->
+        <section id="exploded">
+            <div class="container">
+                <h2>Every part has its place</h2>
+                <p class="sub">Exploded view of the assembly: shells, cone, flanges, supports and fittings, each one modelled as a separate part.</p>
+                <div class="card-glass exploded"><img src="./img/render-exploded.webp" alt="Exploded view of the cyclone assembly" loading="lazy"></div>
+            </div>
+        </section>
+
+        <!-- 6. DETAILS -->
+        <section id="details">
+            <div class="container">
+                <h2>Details that matter</h2>
+                <p class="sub">Bolted flanges, welded joints and a clear path through the machine.</p>
+                <div class="gallery">
+                    <figure class="fig card-glass"><img src="./img/photo-inlet.jpg" alt="Rectangular air inlet with bolted flange" loading="lazy"><figcaption>Air inlet, bolted flange</figcaption></figure>
+                    <figure class="fig card-glass"><img src="./img/photo-frame.jpg" alt="Support frame and cone outlet" loading="lazy"><figcaption>Frame and cone outlet</figcaption></figure>
+                    <figure class="fig card-glass"><img src="./img/photo-inside.jpg" alt="Inside the cyclone: central tube and welded cone" loading="lazy"><figcaption>Inside the cyclone</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CAROUSEL -->
+        <section id="slides">
+            <div class="container">
+                <h2>The story in six slides</h2>
+                <p class="sub">The same project as a swipeable document. Click a slide to enlarge it, or download the PDF.</p>
+                <div class="strip" id="strip">
+                    <button type="button" data-i="1" aria-label="Open slide 1"><img src="./slides/1.jpg" alt="Slide 1: From Inventor to the workshop floor" loading="lazy"></button>
+                    <button type="button" data-i="2" aria-label="Open slide 2"><img src="./slides/2.jpg" alt="Slide 2: The model matches the steel" loading="lazy"></button>
+                    <button type="button" data-i="3" aria-label="Open slide 3"><img src="./slides/3.jpg" alt="Slide 3: Every part has its place" loading="lazy"></button>
+                    <button type="button" data-i="4" aria-label="Open slide 4"><img src="./slides/4.jpg" alt="Slide 4: Details that matter" loading="lazy"></button>
+                    <button type="button" data-i="5" aria-label="Open slide 5"><img src="./slides/5.jpg" alt="Slide 5: Inside the cyclone" loading="lazy"></button>
+                    <button type="button" data-i="6" aria-label="Open slide 6"><img src="./slides/6.jpg" alt="Slide 6: A model for manufacturing and transport" loading="lazy"></button>
+                </div>
+                <div class="actions"><a class="btn btn-secondary" href="./Industrial-Cyclones_From-Inventor-to-workshop.pdf" target="_blank" rel="noopener">Download the PDF</a></div>
+            </div>
+        </section>
+
+        <!-- 8. ROLE -->
+        <section id="role">
+            <div class="container">
+                <h2>My role</h2>
+                <div class="case">
+                    <div class="card-glass case-block"><h4>What I did</h4><p>Built the 3D models of both cyclones in Autodesk Inventor from the 2D design drawings, including the transport frames, the jacket and the fan unit.</p></div>
+                    <div class="card-glass case-block"><h4>How it is built</h4><p>Every part is modelled separately, so the assemblies open up into exploded views and can be inspected part by part.</p></div>
+                    <div class="card-glass case-block"><h4>Why it matters</h4><p>A good model has to serve manufacturing and transport, not only the screen. Here the finished steel stands next to the model.</p></div>
+                </div>
+                <div class="stats"><div><b>2</b><span>cyclones</span></div><div><b>3</b><span>versions</span></div><div><b>57&ndash;79</b><span>parts per assembly</span></div></div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="card-glass cta">
+                    <h2>Need a machine modelled?</h2>
+                    <p>Let's build yours, from design drawings to workshop-ready 3D models.</p>
+                    <a class="btn" href="../#contact">Get in touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/h34rtb34t" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/ade-zelbane" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.buymeacoffee.com/az87" class="social-link" target="_blank" rel="noopener noreferrer">Buy Me A Coffee</a>
+            </div>
+            <p class="footer-text">&copy; <span id="current-year">2026</span> AZ87. Crafted with Passion &amp; Curiosity.</p>
+        </div>
+    </footer>
+
+    <div id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer"><button type="button" id="lbx" aria-label="Close">&times;</button><img alt=""></div>
+
+    <script>
+    (function () {
+        var b = document.body, sun = document.querySelector('.sun-icon'), moon = document.querySelector('.moon-icon'), tb = document.getElementById('theme-toggle-btn');
+        function theme(t) {
+            var light = t === 'light'; b.classList.toggle('light-theme', light);
+            sun.style.display = light ? 'block' : 'none'; moon.style.display = light ? 'none' : 'block';
+            tb.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+            try { localStorage.setItem('portfolioTheme', t); } catch (e) {}
+        }
+        var saved = 'dark'; try { saved = localStorage.getItem('portfolioTheme') || 'dark'; } catch (e) {}
+        theme(saved);
+        tb.addEventListener('click', function () { theme(b.classList.contains('light-theme') ? 'dark' : 'light'); });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        /* viewer: loads only when the section is near the screen, switches version on click */
+        var vf = document.getElementById('vf'), cap = document.getElementById('vcap'), open = document.getElementById('vopen'), tabs = document.querySelectorAll('.ver'), loaded = false;
+        function show(src) { vf.src = src; open.href = src; loaded = true; }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && !loaded) { show(vf.getAttribute('data-src')); o.disconnect(); } }, { rootMargin: '400px' }).observe(vf);
+        } else { show(vf.getAttribute('data-src')); }
+        tabs.forEach(function (t) {
+            t.addEventListener('click', function () {
+                tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+                cap.textContent = t.getAttribute('data-cap'); show(t.getAttribute('data-src'));
+            });
+        });
+        document.getElementById('fs').addEventListener('click', function () { if (vf.requestFullscreen) vf.requestFullscreen(); else window.open(vf.src, '_blank', 'noopener'); });
+
+        /* slide lightbox */
+        var lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+        document.getElementById('strip').addEventListener('click', function (e) {
+            var bt = e.target.closest('button'); if (!bt) return;
+            lbi.src = './slides/' + bt.getAttribute('data-i') + '.jpg'; lb.classList.add('on'); document.getElementById('lbx').focus();
+        });
+        function close() { lb.classList.remove('on'); lbi.removeAttribute('src'); }
+        lb.addEventListener('click', function (e) { if (e.target !== lbi) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+    </script>
+</body>
+</html>
