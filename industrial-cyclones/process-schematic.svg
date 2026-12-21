@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t d" class="sch">
+<title id="t">Where the cyclone sits in the process</title>
+<desc id="d">Generic flow diagram: process gas enters a cyclone, clean gas leaves through a fan unit, collected solids drop out at the bottom.</desc>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+</defs>
+<style>
+.sch text{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:18px;fill:#cbd5e1}
+.sch .strong{font-weight:700;fill:#f8fafc;font-size:20px}
+.sch .muted{fill:#94a3b8;font-size:14px;letter-spacing:.08em}
+.sch .pipe{fill:none;stroke:rgba(148,163,184,.30);stroke-width:14;stroke-linecap:butt;stroke-linejoin:round}
+.sch .gas{fill:none;stroke:#22d3ee;stroke-width:3.5;stroke-dasharray:7 11;stroke-linecap:round;stroke-linejoin:round;animation:flow 1.4s linear infinite}
+.sch .sol{fill:none;stroke:#f59e0b;stroke-width:3.5;stroke-dasharray:7 11;stroke-linecap:round;animation:flow 1.4s linear infinite}
+.sch .body{fill:rgba(14,122,136,.30);stroke:#2bb5c4;stroke-width:3;stroke-linejoin:round}
+.sch .line{fill:none;stroke:#94a3b8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){.sch .gas,.sch .sol{animation:none}}
+body.light-theme .sch text{fill:#334155}
+body.light-theme .sch .strong{fill:#0f172a}
+body.light-theme .sch .muted{fill:#64748b}
+body.light-theme .sch .pipe{stroke:rgba(71,85,105,.22)}
+body.light-theme .sch .line{stroke:#64748b}
+</style>
+<!-- pipes (grey), then animated flow on top -->
+<path class="pipe" d="M96 168 H292"/>
+<path class="pipe" d="M375 74 V52 H890"/>
+<path class="pipe" d="M375 352 V398"/>
+<path class="gas" d="M96 168 H284" marker-end="url(#ag)"/>
+<path class="gas" d="M375 128 V52 H586"/>
+<path class="gas" d="M700 52 H880" marker-end="url(#ag)"/>
+<path class="sol" d="M375 352 V424" marker-end="url(#as)"/>
+<!-- cyclone: cylinder + cone -->
+<path class="body" d="M290 134 Q290 118 306 118 H444 Q460 118 460 134 V240 L395 352 H355 L290 240 Z"/>
+<path class="line" d="M290 240 H460"/>
+<!-- rotary valve (generic) on the solids outlet -->
+<circle class="body" cx="375" cy="378" r="17"/><path class="line" d="M363 366 L387 390 M387 366 L363 390"/>
+<!-- fan unit -->
+<circle class="body" cx="640" cy="52" r="42"/>
+<path class="line" d="M640 52 L640 20 M640 52 L668 68 M640 52 L612 68"/>
+<circle class="line" cx="640" cy="52" r="5"/>
+<!-- labels -->
+<text x="96" y="148">Process gas in</text>
+<text x="478" y="186" class="strong">Cyclone</text>
+<text x="478" y="212" class="muted">SEPARATES SOLIDS FROM THE GAS</text>
+<text x="640" y="124" text-anchor="middle">Fan unit</text>
+<text x="882" y="34" text-anchor="end">Clean gas out</text>
+<text x="404" y="440">Collected solids</text>
+<!-- legend -->
+<path class="gas" d="M96 448 H146"/><text x="156" y="454" class="muted">GAS</text>
+<path class="sol" d="M222 448 H272"/><text x="282" y="454" class="muted">SOLIDS</text>
+</svg>
